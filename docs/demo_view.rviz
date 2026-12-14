@@ -1,0 +1,65 @@
+Panels: []
+Visualization Manager:
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Plane Cell Count: 14
+      Cell Size: 0.1
+      Color: 160; 160; 164
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+      Name: RobotModel
+      Visual Enabled: true
+      Collision Enabled: false
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Frame Timeout: 15
+      Marker Scale: 0.07
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Value: true
+    - Class: moveit_rviz_plugin/PlanningScene
+      Name: PlanningScene
+      Planning Scene Topic: /monitored_planning_scene
+      Robot Description: robot_description
+      Scene Geometry:
+        Scene Alpha: 0.85
+        Show Scene Geometry: true
+      Scene Robot:
+        Show Robot Visual: false
+      Value: true
+    - Class: moveit_rviz_plugin/Trajectory
+      Name: Trajectory
+      Show Robot Visual: false
+      Show Trail: true
+      State Display Time: 0.05 s
+      Trajectory Topic: /display_planned_path
+      Value: true
+  Global Options:
+    Background Color: 38; 42; 50
+    Fixed Frame: world
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.68
+      Focal Point:
+        X: 0.05
+        Y: 0.04
+        Z: 0.16
+      Name: Current View
+      Pitch: 0.36
+      Target Frame: world
+      Yaw: -0.68
+Window Geometry:
+  Height: 980
+  Width: 940
+  X: 970
+  Y: 90
