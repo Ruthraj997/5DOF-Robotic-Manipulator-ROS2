@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: fully_description
+    relative_path: urdf/robot.urdf.xacro
+  srdf:
+    relative_path: config/fully_manipulator.srdf
+  package_settings:
+    author_name: Ruthraj Gullapelli
+    author_email: ruthrajgullapelli7@gmail.com
+    generated_timestamp: 1797118822
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

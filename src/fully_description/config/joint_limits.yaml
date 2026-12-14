@@ -1,0 +1,49 @@
+joint_limits:
+  joint_1:
+    has_velocity_limits: true
+    max_velocity: 3.14159
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+    has_position_limits: true
+    min_position: -3.14159
+    max_position: 3.14159
+  joint_2:
+    has_velocity_limits: true
+    max_velocity: 3.14159
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+    has_position_limits: true
+    min_position: -1.57079
+    max_position: 1.57079
+  joint_3:
+    has_velocity_limits: true
+    max_velocity: 3.14159
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+    has_position_limits: true
+    min_position: -2.0944
+    max_position: 2.0944
+  joint_4:
+    has_velocity_limits: true
+    max_velocity: 3.14159
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+    has_position_limits: true
+    min_position: -3.14159
+    max_position: 3.14159
+  joint_5:
+    has_velocity_limits: true
+    max_velocity: 3.14159
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+    has_position_limits: true
+    min_position: -1.57079
+    max_position: 1.57079
+  gripper_gear_1_joint:
+    has_velocity_limits: true
+    max_velocity: 1.57079
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+    has_position_limits: true
+    min_position: -0.35
+    max_position: 0.785398

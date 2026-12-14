@@ -1,0 +1,40 @@
+object_tracker:
+  ros__parameters:
+    use_sim_time: true
+    target_model: "test_cube"
+    gz_pose_topic: "/world/empty/pose/info"
+    stale_timeout_sec: 1.5
+    publish_rate_hz: 20.0
+    tracking_enabled: true
+    pose_source: "gazebo"
+
+pick_and_place_node:
+  ros__parameters:
+    use_sim_time: true
+    home_joints: [0.0, 0.0, 0.0, 0.0, 0.0]
+    pick_position: [0.22, 0.00, 0.02]
+    place_position: [0.00, 0.22, 0.02]
+    cube_id: "test_cube"
+    cube_size: [0.04, 0.04, 0.04]
+    pre_grasp_z: 0.090
+    grasp_z: 0.024
+    lift_z: 0.105
+    place_z: 0.028
+    gripper_open_pos: 0.65
+    gripper_close_pos: 0.14
+    use_obstacle: false
+    obstacle_id: "barrier_wall"
+    obstacle_position: [0.13, 0.13, 0.075]
+    obstacle_size: [0.04, 0.04, 0.15]
+    velocity_scaling: 0.5
+    acceleration_scaling: 0.5
+    planning_time: 5.0
+    planning_attempts: 5
+    max_grasp_retries: 2
+    enable_circular_transport: true
+    circular_center: [0.0, 0.0]
+    circular_radius: 0.19
+    circular_height: 0.085
+    circular_clockwise: false
+    circular_waypoints: 36
+    circular_speed: 0.5

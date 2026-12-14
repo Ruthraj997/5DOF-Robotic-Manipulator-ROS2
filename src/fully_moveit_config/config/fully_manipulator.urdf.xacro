@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fully_manipulator">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <xacro:arg name="use_fake_hardware" default="false" />
+
+    <!-- Import fully_manipulator urdf file (includes GazeboSimSystem ros2_control) -->
+    <xacro:include filename="$(find fully_description)/urdf/robot.urdf.xacro" />
+
+    <!-- Only include FakeSystem mock_components if explicitly requested -->
+    <xacro:if value="$(arg use_fake_hardware)">
+        <xacro:include filename="fully_manipulator.ros2_control.xacro" />
+        <xacro:fully_manipulator_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    </xacro:if>
+
+</robot>

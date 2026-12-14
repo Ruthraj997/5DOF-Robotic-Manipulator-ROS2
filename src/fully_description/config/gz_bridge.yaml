@@ -1,0 +1,65 @@
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/gazebo/world_poses"
+  gz_topic_name: "/world/empty/pose/info"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/finger_1/contact"
+  gz_topic_name: "/world/empty/model/fully_manipulator/link/finger_1/sensor/finger_1_contact_sensor/contact"
+  ros_type_name: "ros_gz_interfaces/msg/Contacts"
+  gz_type_name: "gz.msgs.Contacts"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/finger_2/contact"
+  gz_topic_name: "/world/empty/model/fully_manipulator/link/finger_2/sensor/finger_2_contact_sensor/contact"
+  ros_type_name: "ros_gz_interfaces/msg/Contacts"
+  gz_type_name: "gz.msgs.Contacts"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/fully_manipulator/mimic/gripper_gear_2_joint/cmd_pos"
+  gz_topic_name: "/model/fully_manipulator/joint/gripper_gear_2_joint/0/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/fully_manipulator/mimic/connector_1_joint/cmd_pos"
+  gz_topic_name: "/model/fully_manipulator/joint/connector_1_joint/0/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/fully_manipulator/mimic/connector_2_joint/cmd_pos"
+  gz_topic_name: "/model/fully_manipulator/joint/connector_2_joint/0/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/fully_manipulator/mimic/finger_1_joint/cmd_pos"
+  gz_topic_name: "/model/fully_manipulator/joint/finger_1_joint/0/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/fully_manipulator/mimic/finger_2_joint/cmd_pos"
+  gz_topic_name: "/model/fully_manipulator/joint/finger_2_joint/0/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/fully_manipulator/gripper/attach"
+  gz_topic_name: "/fully_manipulator/gripper/attach"
+  ros_type_name: "std_msgs/msg/Empty"
+  gz_type_name: "gz.msgs.Empty"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/fully_manipulator/gripper/detach"
+  gz_topic_name: "/fully_manipulator/gripper/detach"
+  ros_type_name: "std_msgs/msg/Empty"
+  gz_type_name: "gz.msgs.Empty"
+  direction: ROS_TO_GZ

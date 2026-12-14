@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find fully_description)/config/controllers.yaml</parameters>
+    </plugin>
+
+    <!-- Mimic joint position controllers in Gazebo Harmonic (uses default /model/fully_manipulator/joint/<name>/cmd_pos) -->
+    <plugin filename="libgz-sim-joint-position-controller-system.so" name="gz::sim::systems::JointPositionController">
+      <joint_name>gripper_gear_2_joint</joint_name>
+      <p_gain>0.5</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.05</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+
+    <plugin filename="libgz-sim-joint-position-controller-system.so" name="gz::sim::systems::JointPositionController">
+      <joint_name>connector_1_joint</joint_name>
+      <p_gain>0.05</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.005</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+
+    <plugin filename="libgz-sim-joint-position-controller-system.so" name="gz::sim::systems::JointPositionController">
+      <joint_name>connector_2_joint</joint_name>
+      <p_gain>0.05</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.005</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+
+    <plugin filename="libgz-sim-joint-position-controller-system.so" name="gz::sim::systems::JointPositionController">
+      <joint_name>finger_1_joint</joint_name>
+      <p_gain>1.5</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.1</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+
+    <plugin filename="libgz-sim-joint-position-controller-system.so" name="gz::sim::systems::JointPositionController">
+      <joint_name>finger_2_joint</joint_name>
+      <p_gain>1.5</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.1</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+
+    <!-- Physics grasp attachment plugin activated ONLY after contact verification -->
+    <plugin filename="libgz-sim-detachable-joint-system.so" name="gz::sim::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link>
+      <child_model>test_cube</child_model>
+      <child_link>cube_link</child_link>
+      <attach_topic>/fully_manipulator/gripper/attach</attach_topic>
+      <detach_topic>/fully_manipulator/gripper/detach</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+  </gazebo>
+
+  <!-- Gazebo Material References -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Yellow</material>
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+  </gazebo>
+
+  <gazebo reference="shoulder_link">
+    <material>Gazebo/Grey</material>
+    <mu1>0.6</mu1>
+    <mu2>0.6</mu2>
+  </gazebo>
+
+  <gazebo reference="upper_arm_link">
+    <material>Gazebo/Blue</material>
+    <mu1>0.6</mu1>
+    <mu2>0.6</mu2>
+  </gazebo>
+
+  <gazebo reference="elbow_link">
+    <material>Gazebo/SkyBlue</material>
+    <mu1>0.6</mu1>
+    <mu2>0.6</mu2>
+  </gazebo>
+
+  <gazebo reference="forearm_link">
+    <material>Gazebo/Orange</material>
+    <mu1>0.6</mu1>
+    <mu2>0.6</mu2>
+  </gazebo>
+
+  <gazebo reference="wrist_link">
+    <material>Gazebo/Green</material>
+    <mu1>0.6</mu1>
+    <mu2>0.6</mu2>
+  </gazebo>
+
+  <gazebo reference="finger_1">
+    <material>Gazebo/Turquoise</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>100000.0</kp>
+    <kd>1.0</kd>
+    <sensor name="finger_1_contact_sensor" type="contact">
+      <always_on>true</always_on>
+      <update_rate>50.0</update_rate>
+      <topic>/finger_1/contact</topic>
+      <contact>
+        <collision>finger_1_collision_1</collision>
+      </contact>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="finger_2">
+    <material>Gazebo/Turquoise</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>100000.0</kp>
+    <kd>1.0</kd>
+    <sensor name="finger_2_contact_sensor" type="contact">
+      <always_on>true</always_on>
+      <update_rate>50.0</update_rate>
+      <topic>/finger_2/contact</topic>
+      <contact>
+        <collision>finger_2_collision_1</collision>
+      </contact>
+    </sensor>
+  </gazebo>
+
+</robot>

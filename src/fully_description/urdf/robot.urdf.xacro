@@ -1,0 +1,487 @@
+<?xml version="1.0"?>
+<robot name="fully_manipulator" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Include sub-xacros -->
+  <xacro:include filename="$(find fully_description)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find fully_description)/urdf/ros2_control.xacro"/>
+  <xacro:include filename="$(find fully_description)/urdf/gazebo.xacro"/>
+
+  <!-- World coordinate anchor -->
+  <link name="world"/>
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+  </joint>
+
+  <!-- ================= BASE LINK ================= -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.001072 0.022125 0.0" rpy="0 0 0"/>
+      <mass value="0.104123"/>
+      <inertia ixx="0.000155" ixy="0.0" ixz="0.0" iyy="0.000255" iyz="0.0" izz="0.000155"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/base_link.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="base_color"/>
+    </visual>
+  
+    <collision>
+      <origin xyz="0 0.028 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.12125 0.056 0.12125"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ================= SHOULDER LINK ================= -->
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <origin xyz="0.0 0.056 0.0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10.0" velocity="3.14159"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="shoulder_link">
+    <inertial>
+      <origin xyz="0.007928 0.023128 -0.004661" rpy="0 0 0"/>
+      <mass value="0.091977"/>
+      <inertia ixx="0.000114" ixy="0.0" ixz="0.0" iyy="0.000144" iyz="0.0" izz="0.000114"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/shoulder_link.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="shoulder_color"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0369 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.09681 0.07379 0.097"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Motor 1:1 on Shoulder -->
+  <joint name="motor_1_1_joint" type="fixed">
+    <parent link="shoulder_link"/>
+    <child link="motor_1_1_link"/>
+    <origin xyz="-0.010450 -0.048260 0.0" rpy="1.570796 0.0 3.141593"/>
+  </joint>
+
+  <link name="motor_1_1_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/motor_1.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="motor_dark"/>
+    </visual>
+  </link>
+
+  <!-- ================= UPPER ARM LINK ================= -->
+  <joint name="joint_2" type="revolute">
+    <parent link="shoulder_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="-0.017000 0.040280 -0.013910" rpy="0.0 1.570796 0.0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079" upper="1.57079" effort="10.0" velocity="3.14159"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <inertial>
+      <origin xyz="0.0 0.060000 0.013184" rpy="0 0 0"/>
+      <mass value="0.070758"/>
+      <inertia ixx="0.000157" ixy="0.0" ixz="0.0" iyy="0.000013" iyz="0.0" izz="0.000165"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/upper_arm_link.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="arm_blue"/>
+    </visual>
+  
+    <collision>
+      <origin xyz="0 0.060 0.0105" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.042 0.162 0.021"/>
+      </geometry>
+    </collision>
+</link>
+
+  <!-- Motor 1:2 on Upper Arm -->
+  <joint name="motor_1_2_joint" type="fixed">
+    <parent link="upper_arm_link"/>
+    <child link="motor_1_2_link"/>
+    <origin xyz="-0.007389 -0.007389 0.055760" rpy="-3.141593 0.0 -2.356194"/>
+  </joint>
+
+  <link name="motor_1_2_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/motor_1.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="motor_dark"/>
+    </visual>
+  </link>
+
+  <!-- ================= ELBOW LINK ================= -->
+  <joint name="joint_3" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="elbow_link"/>
+    <origin xyz="0.0 0.120000 0.021000" rpy="0.0 0.0 1.570796"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.0944" upper="2.0944" effort="8.0" velocity="3.14159"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+
+  <link name="elbow_link">
+    <inertial>
+      <origin xyz="0.042159 0.0 0.005837" rpy="0 0 0"/>
+      <mass value="0.051342"/>
+      <inertia ixx="0.000009" ixy="0.0" ixz="0.0" iyy="0.000060" iyz="0.0" izz="0.000063"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.034750 0.0 0.0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/elbow_link.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="elbow_color"/>
+    </visual>
+    <collision>
+      <origin xyz="0.032250 0.0 0.005500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.115 0.038 0.027"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Motor 1:3 on Elbow -->
+  <joint name="motor_1_3_joint" type="fixed">
+    <parent link="elbow_link"/>
+    <child link="motor_1_3_link"/>
+    <origin xyz="0.010450 0.0 0.031760" rpy="-3.141593 0.0 0.0"/>
+  </joint>
+
+  <link name="motor_1_3_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/motor_1.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="motor_dark"/>
+    </visual>
+  </link>
+
+  <!-- Motor 4:1 on Elbow -->
+  <joint name="motor_4_1_joint" type="fixed">
+    <parent link="elbow_link"/>
+    <child link="motor_4_1_link"/>
+    <origin xyz="0.061500 0.000200 0.005500" rpy="-1.570796 0.0 -1.570796"/>
+  </joint>
+
+  <link name="motor_4_1_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/motor_4.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="motor_dark"/>
+    </visual>
+  </link>
+
+  <!-- ================= FOREARM LINK ================= -->
+  <joint name="joint_4" type="revolute">
+    <parent link="elbow_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0.089750 0.000300 0.005500" rpy="1.570796 0.0 1.570796"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="5.0" velocity="3.14159"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <link name="forearm_link">
+    <inertial>
+      <origin xyz="0.0 0.005997 0.019526" rpy="0 0 0"/>
+      <mass value="0.017113"/>
+      <inertia ixx="0.000004" ixy="0.0" ixz="0.0" iyy="0.000005" iyz="0.0" izz="0.000003"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/forearm_link.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="forearm_color"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.023" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.033 0.028 0.046"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Motor 4:2 on Forearm -->
+  <joint name="motor_4_2_joint" type="fixed">
+    <parent link="forearm_link"/>
+    <child link="motor_4_2_link"/>
+    <origin xyz="0.0 -0.014750 0.020400" rpy="-1.570796 1.570796 0.0"/>
+  </joint>
+
+  <link name="motor_4_2_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/motor_4.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="motor_dark"/>
+    </visual>
+  </link>
+
+  <!-- ================= WRIST LINK ================= -->
+  <joint name="joint_5" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_link"/>
+    <origin xyz="0.0 0.018017 0.025500" rpy="0.0 0.0 -1.570796"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="-1.57079" upper="1.57079" effort="3.0" velocity="3.14159"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <link name="wrist_link">
+    <inertial>
+      <origin xyz="0.008298 -0.006426 0.024855" rpy="0 0 0"/>
+      <mass value="0.017534"/>
+      <inertia ixx="0.000010" ixy="0.0" ixz="0.0" iyy="0.000013" iyz="0.0" izz="0.000005"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.029500 -0.014000 0.038000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/wrist_link.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="wrist_color"/>
+    </visual>
+    <collision>
+      <origin xyz="0.016670 0.0 0.024500" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.0533 0.028 0.077"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Motor 4:3 on Wrist (Gripper Actuator) -->
+  <joint name="motor_4_3_joint" type="fixed">
+    <parent link="wrist_link"/>
+    <child link="motor_4_3_link"/>
+    <origin xyz="0.027015 0.014750 0.038000" rpy="1.570796 0.0 0.0"/>
+  </joint>
+
+  <link name="motor_4_3_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/motor_4.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="motor_dark"/>
+    </visual>
+  </link>
+
+  <!-- ================= GRIPPER MECHANISM ================= -->
+
+  <!-- Gripper Gear 1 (Active) -->
+  <joint name="gripper_gear_1_joint" type="revolute">
+    <parent link="wrist_link"/>
+    <child link="gripper_gear_1"/>
+    <origin xyz="-0.004984 -0.024000 0.038000" rpy="1.570796 -1.142100 -3.141593"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.35" upper="0.785398" effort="2.0" velocity="1.57079"/>
+    <dynamics damping="0.2" friction="0.01"/>
+  </joint>
+
+  <link name="gripper_gear_1">
+    <inertial>
+      <origin xyz="0.005560 0.000579 0.005000" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="0.000001" ixy="0.0" ixz="0.0" iyy="0.000002" iyz="0.0" izz="0.000003"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/gripper_gear.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="gear_color"/>
+    </visual>
+  </link>
+
+  <!-- Gripper Gear 2 (Passive / Mimic: opposite mesh rotation around -Y_wrist) -->
+  <joint name="gripper_gear_2_joint" type="revolute">
+    <parent link="wrist_link"/>
+    <child link="gripper_gear_2"/>
+    <origin xyz="0.021915 -0.014000 0.038000" rpy="1.570796 -1.019500 0.0"/>
+    <axis xyz="0 0 1"/>
+    <mimic joint="gripper_gear_1_joint" multiplier="1.0" offset="0.0"/>
+    <limit lower="-0.25" upper="0.785398" effort="2.0" velocity="1.57079"/>
+    <dynamics damping="0.02" friction="0.01"/>
+  </joint>
+
+  <link name="gripper_gear_2">
+    <inertial>
+      <origin xyz="0.005560 0.000579 0.005000" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="0.000001" ixy="0.0" ixz="0.0" iyy="0.000002" iyz="0.0" izz="0.000003"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/gripper_gear.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="gear_color"/>
+    </visual>
+  </link>
+
+  <!-- Connector 1 (Attached to Gear 1) -->
+  <joint name="connector_1_joint" type="revolute">
+    <parent link="gripper_gear_1"/>
+    <child link="connector_1"/>
+    <origin xyz="0.019328 0.037574 0.010000" rpy="3.141593 0.0 0.981400"/>
+    <axis xyz="0 0 1"/>
+    <mimic joint="gripper_gear_1_joint" multiplier="-0.5" offset="0.0"/>
+    <limit lower="-1.0" upper="1.0" effort="1.0" velocity="1.57079"/>
+  </joint>
+
+  <link name="connector_1">
+    <inertial>
+      <origin xyz="0.0 0.0 0.002000" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="0.000001" ixy="0.0" ixz="0.0" iyy="0.000001" iyz="0.0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/connector.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="connector_color"/>
+    </visual>
+  </link>
+
+  <!-- Connector 2 (Attached to Gear 2) -->
+  <joint name="connector_2_joint" type="revolute">
+    <parent link="gripper_gear_2"/>
+    <child link="connector_2"/>
+    <origin xyz="0.015941 0.039338 0.0" rpy="0.0 0.0 0.967300"/>
+    <axis xyz="0 0 1"/>
+    <mimic joint="gripper_gear_1_joint" multiplier="-0.5" offset="0.0"/>
+    <limit lower="-1.0" upper="1.0" effort="1.0" velocity="1.57079"/>
+  </joint>
+
+  <link name="connector_2">
+    <inertial>
+      <origin xyz="0.0 0.0 0.002000" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="0.000001" ixy="0.0" ixz="0.0" iyy="0.000001" iyz="0.0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/connector.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="connector_color"/>
+    </visual>
+  </link>
+
+  <!-- Finger 1 (Left claw) -->
+  <joint name="finger_1_joint" type="revolute">
+    <parent link="wrist_link"/>
+    <child link="finger_1"/>
+    <origin xyz="0.033657 -0.014000 0.074292" rpy="1.570796 -1.162800 3.141593"/>
+    <axis xyz="0 0 1"/>
+    <mimic joint="gripper_gear_1_joint" multiplier="0.8" offset="0.0"/>
+    <limit lower="-0.25" upper="0.785398" effort="2.0" velocity="1.57079"/>
+    <dynamics damping="0.02" friction="0.01"/>
+  </joint>
+
+  <link name="finger_1">
+    <inertial>
+      <origin xyz="0.013515 0.003167 0.002250" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="0.000001" ixy="0.0" ixz="0.0" iyy="0.000004" iyz="0.0" izz="0.000004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/finger.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="finger_color"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.0004 0.0017 0.00225" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.0312 0.0134 0.0045"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0347 0.0057 0.00225" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.0289 0.0144 0.0045"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Finger 2 (Right claw, symmetric opposite rotation around -Y_wrist) -->
+  <joint name="finger_2_joint" type="revolute">
+    <parent link="wrist_link"/>
+    <child link="finger_2"/>
+    <origin xyz="-0.013639 -0.009500 0.076164" rpy="1.570796 -1.186200 0.0"/>
+    <axis xyz="0 0 1"/>
+    <mimic joint="gripper_gear_1_joint" multiplier="0.8" offset="0.0"/>
+    <limit lower="-0.25" upper="0.785398" effort="2.0" velocity="1.57079"/>
+    <dynamics damping="0.02" friction="0.01"/>
+  </joint>
+
+  <link name="finger_2">
+    <inertial>
+      <origin xyz="0.013515 0.003167 0.002250" rpy="0 0 0"/>
+      <mass value="0.010000"/>
+      <inertia ixx="0.000001" ixy="0.0" ixz="0.0" iyy="0.000004" iyz="0.0" izz="0.000004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://fully_description/meshes/finger.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="finger_color"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.0004 0.0017 0.00225" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.0312 0.0134 0.0045"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0347 0.0057 0.00225" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.0289 0.0144 0.0045"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Tool Center Point (TCP) -->
+  <joint name="tcp_joint" type="fixed">
+    <parent link="wrist_link"/>
+    <child link="tcp_link"/>
+    <origin xyz="0.010000 -0.014000 0.113000" rpy="0 0 0"/>
+  </joint>
+
+  <link name="tcp_link"/>
+
+</robot>

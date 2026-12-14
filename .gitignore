@@ -1,0 +1,15 @@
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.colcon*
+*.before_*
+*.backup
+*.bak
+*.save
+*.xacro.*
+frames_*.gv
+frames_*.pdf
+.DS_Store
